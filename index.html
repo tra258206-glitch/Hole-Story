@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Hole Story</title>
+    <meta
+      name="description"
+      content="Take a photo of torn clothes. Hole Story reads the shape of the hole, draws a picture around it and shows you every stitch."
+    />
+    <meta name="theme-color" content="#2d4a7c" />
+    <meta property="og:title" content="Hole Story" />
+    <meta property="og:description" content="Turns holes in clothes into pictures that you can sew." />
+    <meta property="og:image" content="https://tra258206-glitch.github.io/Hole-Story/screenshot.jpg" />
+    <link rel="icon" href="icon-512.png" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="podkova.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <button class="tab" id="home-link" type="button">Hole Story</button>
+      <button class="plain" id="lang" type="button">Tiếng Việt</button>
+    </header>
+
+    <main>
+      <div id="home">
+        <section class="hero">
+          <canvas id="denim" aria-hidden="true"></canvas>
+          <div class="say">
+            <h1><span class="real" id="headline" aria-live="polite">Hole Story</span><canvas id="sewn" aria-hidden="true"></canvas></h1>
+            <p class="lead" id="lead"></p>
+            <div class="go">
+              <button class="button" id="photo" type="button"></button>
+              <button class="button quiet" id="resume" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="play" id="play">
+            <p class="hint" id="hint"></p>
+            <div class="mended" id="mended" hidden>
+              <p id="facts"></p>
+              <button class="button quiet small" id="another" type="button"></button>
+            </div>
+          </div>
+        </section>
+        <section class="borrow">
+          <h2 id="borrow"></h2>
+          <div class="swatches" id="swatches"></div>
+        </section>
+        <section class="label why">
+          <div>
+            <h2 id="why-title"></h2>
+            <p id="why"></p>
+          </div>
+          <div id="why-facts"></div>
+          <p class="small" id="privacy"></p>
+        </section>
+      </div>
+
+      <div id="work" hidden>
+        <ol class="steps" id="steps"></ol>
+        <div class="bench">
+          <div class="stage" id="stage">
+            <div class="card big"><canvas id="view"></canvas></div>
+            <button class="button quiet small" id="bare" type="button" hidden></button>
+            <p class="toast" id="toast" role="status"></p>
+          </div>
+          <div class="strip" id="strip" hidden></div>
+          <section class="label panel" id="panel"></section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot"><a id="source" href="https://github.com/tra258206-glitch/Hole-Story"></a></footer>
+    <div id="over" class="over" hidden></div>
+    <div id="paper" class="paper" aria-hidden="true"></div>
+    <input type="file" id="file" accept="image/*" hidden />
+    <noscript><p class="lead">Hole Story needs JavaScript to read photos and draw stitches.</p></noscript>
+  </body>
+</html>

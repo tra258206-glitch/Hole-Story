@@ -1,0 +1,915 @@
+/* Hole Story: the page is denim, everything written on it is sewn on. */
+@font-face {
+  font-family: Podkova;
+  src: url(podkova.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --indigo: #2d4a7c;
+  --ink: #1b2a4a;
+  --cotton: #f7f3e8;
+  --shade: #e6dfcd;
+  --marigold: #f2b134;
+  --tomato: #d3451c;
+  --gap: clamp(16px, 4vw, 44px);
+  --side: max(var(--gap), calc((100vw - 1360px) / 2 + var(--gap)));
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--indigo) 0 0 / 384px;
+  color: var(--cotton);
+  font:
+    500 1.0625rem/1.5 Podkova,
+    Rockwell,
+    'Roboto Slab',
+    Georgia,
+    serif;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+main {
+  flex: 1;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h3 {
+  font-size: 1.15rem;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+.label :focus-visible {
+  outline-color: var(--tomato);
+}
+.real {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.small {
+  font-size: 0.95rem;
+}
+
+/* ---------- Top ---------- */
+.top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 var(--side);
+  height: 0;
+}
+.tab {
+  border: 0;
+  background: var(--marigold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 18px 16px 10px;
+  margin-top: 0;
+  box-shadow: 0 3px 5px rgb(8 12 30 / 0.45);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 5px),
+    95% 100%,
+    90% calc(100% - 5px),
+    85% 100%,
+    80% calc(100% - 5px),
+    75% 100%,
+    70% calc(100% - 5px),
+    65% 100%,
+    60% calc(100% - 5px),
+    55% 100%,
+    50% calc(100% - 5px),
+    45% 100%,
+    40% calc(100% - 5px),
+    35% 100%,
+    30% calc(100% - 5px),
+    25% 100%,
+    20% calc(100% - 5px),
+    15% 100%,
+    10% calc(100% - 5px),
+    5% 100%,
+    0 calc(100% - 5px)
+  );
+}
+.plain {
+  border: 0;
+  background: none;
+  padding: 14px 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-shadow: 0 1px 2px var(--ink);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 9px solid transparent;
+  border-image: var(--seam-light) 18 fill / 9px round;
+  background: var(--marigold);
+  background-clip: border-box;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow:
+    0 2px 0 rgb(8 12 30 / 0.35),
+    0 4px 9px rgb(8 12 30 / 0.35);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 rgb(8 12 30 / 0.35),
+    0 1px 3px rgb(8 12 30 / 0.4);
+}
+.button.quiet {
+  background: rgb(20 32 62 / 0.55);
+  color: var(--cotton);
+  font-weight: 600;
+}
+.button.small {
+  min-height: 44px;
+  font-size: 1rem;
+  padding: 2px 10px;
+}
+.label .button.quiet {
+  background: none;
+  color: var(--ink);
+  border-image-source: var(--seam-dark);
+  box-shadow: none;
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+}
+
+/* ---------- Home ---------- */
+.hero {
+  position: relative;
+  min-height: min(840px, 100dvh);
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  align-items: center;
+  padding: 84px var(--side) 36px;
+}
+#denim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.say {
+  position: relative;
+  max-width: 640px;
+}
+.say h1 {
+  position: relative;
+}
+#sewn {
+  display: block;
+  width: 100%;
+}
+.lead {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  max-width: 33em;
+  margin: 14px 0 26px;
+  text-shadow:
+    0 1px 2px var(--ink),
+    0 0 14px var(--ink);
+  font-weight: 600;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.play {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  text-align: right;
+  pointer-events: none;
+  text-shadow:
+    0 1px 2px var(--ink),
+    0 0 12px var(--ink);
+  font-weight: 600;
+  max-width: 30em;
+}
+.hint {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.play button {
+  pointer-events: auto;
+  text-shadow: none;
+}
+.mended {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.play {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.borrow {
+  padding: 40px var(--side) 10px;
+}
+.borrow h2 {
+  text-shadow:
+    0 1px 2px var(--ink),
+    0 0 14px var(--ink);
+  margin-bottom: 18px;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 26px);
+  align-items: start;
+}
+.swatch {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  filter: drop-shadow(0 3px 4px rgb(8 12 30 / 0.5));
+}
+.card {
+  display: block;
+  background: var(--cotton);
+  padding: 7px;
+}
+.card.big {
+  padding: 11px;
+  width: fit-content;
+  margin: 0 auto;
+}
+.swatch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+}
+.swatch > span:last-child {
+  display: block;
+  padding: 8px 2px 0;
+  text-shadow:
+    0 1px 2px var(--ink),
+    0 0 10px var(--ink);
+}
+.swatch b {
+  font-weight: 800;
+}
+.swatch:hover img {
+  filter: brightness(1.07);
+}
+
+/* ---------- Labels: woven cotton, sewn on ---------- */
+.label {
+  background: var(--cotton);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(60 50 20 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(60 50 20 / 0.03) 0 1px, transparent 1px 3px);
+  color: var(--ink);
+  border: 14px solid transparent;
+  border-image: var(--seam-dark) 18 / 14px round;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.5) inset,
+    0 4px 12px rgb(8 12 30 / 0.45);
+  background-clip: border-box;
+}
+.why {
+  margin: 44px var(--side) 30px;
+  padding: 16px clamp(8px, 2vw, 26px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px clamp(20px, 4vw, 56px);
+}
+.why h2 {
+  margin-bottom: 8px;
+}
+.why .small {
+  grid-column: 1 / -1;
+  border-top: 2px dashed var(--shade);
+  padding-top: 12px;
+}
+#why-facts p + p {
+  margin-top: 12px;
+}
+#why-facts a {
+  white-space: nowrap;
+}
+.foot {
+  padding: 6px var(--side) 24px;
+  text-shadow: 0 1px 2px var(--ink);
+}
+
+/* ---------- Work bench ---------- */
+#work {
+  padding: 74px var(--side) 30px;
+}
+.steps {
+  list-style: none;
+  display: flex;
+  gap: clamp(14px, 3vw, 34px);
+  padding: 0;
+  margin-bottom: 14px;
+  counter-reset: s;
+  text-shadow: 0 1px 2px var(--ink);
+}
+.steps li {
+  counter-increment: s;
+}
+.steps button {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  font-weight: 600;
+  opacity: 0.72;
+}
+.steps button::before {
+  content: counter(s) '. ';
+}
+.steps button[aria-current] {
+  opacity: 1;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--marigold);
+}
+.steps button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.bench {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: 18px clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+.stage {
+  position: relative;
+  filter: drop-shadow(0 4px 7px rgb(8 12 30 / 0.5));
+}
+.stage canvas {
+  display: block;
+  touch-action: manipulation;
+}
+#bare {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  background: rgb(20 32 62 / 0.82);
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  background: var(--ink);
+  color: var(--cotton);
+  padding: 8px 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  font-weight: 600;
+}
+.toast.on {
+  opacity: 1;
+}
+.panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 8px 10px 12px;
+}
+.panel h2 {
+  margin-bottom: 6px;
+}
+.panel > * + * {
+  margin-top: 14px;
+}
+.panel h2 + p {
+  margin-top: 0;
+}
+.strip {
+  grid-column: 1;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cotton) transparent;
+  scroll-snap-type: x proximity;
+}
+.pic {
+  flex: 0 0 148px;
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  scroll-snap-align: start;
+  text-shadow: 0 1px 2px var(--ink);
+  line-height: 1.25;
+}
+.cut {
+  display: block;
+  margin-bottom: 7px;
+}
+.pic canvas {
+  display: block;
+  width: 148px;
+  height: 112px;
+  background: rgb(20 32 62 / 0.4);
+}
+.pic[aria-pressed='true'] .cut {
+  filter: drop-shadow(3px 0 0 var(--marigold)) drop-shadow(-3px 0 0 var(--marigold)) drop-shadow(0 3px 0 var(--marigold))
+    drop-shadow(0 -3px 0 var(--marigold));
+}
+.pic b {
+  display: block;
+  font-weight: 800;
+}
+.pic span {
+  font-size: 0.95rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.row .choice {
+  flex: 1 1 auto;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+}
+.choice button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: none;
+  font-weight: 600;
+}
+.choice button + button {
+  border-left: 0;
+}
+.choice button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cotton);
+}
+.size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.size b {
+  flex: 1 0 100%;
+}
+.size input {
+  width: 5.2ch;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.35rem;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: none;
+  padding: 4px 0;
+  border-radius: 0;
+}
+.size .step {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
+}
+.size .choice button {
+  min-height: 46px;
+  padding: 6px 10px;
+}
+.facts {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 0 30px;
+}
+.facts dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+.need {
+  padding: 0;
+  list-style: none;
+}
+.spools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.spool {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.spool canvas {
+  width: 46px;
+  height: 46px;
+  display: block;
+}
+.spool[aria-expanded='true'] {
+  box-shadow: 0 3px 0 var(--tomato);
+}
+.rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+}
+.rack .spool,
+.rack .spool canvas {
+  width: 38px;
+  height: 38px;
+}
+.field {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 6px 2px;
+  border-radius: 0;
+}
+.acts {
+  display: grid;
+  gap: 10px;
+}
+.acts .pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+/* ---------- Sewing guide, tracing ---------- */
+.over {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--cotton);
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+.over .field-of-view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+#cloth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+#mini {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 168px;
+  height: 126px;
+  border: 4px solid var(--cotton);
+  box-shadow: 0 2px 7px rgb(8 12 30 / 0.5);
+  pointer-events: none;
+}
+.guide {
+  border-width: 12px;
+  padding: 4px 8px 0;
+  max-height: 58dvh;
+  overflow-y: auto;
+}
+.guide > * + * {
+  margin-top: 8px;
+}
+.guide h2 {
+  font-size: 1.35rem;
+}
+.guide .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.guide .chip {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.guide .chip canvas {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.guide .bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+}
+.guide .keys {
+  position: sticky;
+  bottom: 0;
+  background: var(--cotton);
+  padding: 8px 0 calc(6px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 10px;
+}
+.guide .keys .button {
+  padding: 2px 6px;
+}
+.guide ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.guide li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.guide li canvas {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.trace {
+  background: #fff;
+  color: #000;
+  display: block;
+  overflow: hidden;
+}
+.trace .sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.trace .tools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 2px solid #000;
+  display: grid;
+  gap: 10px;
+}
+.trace .bankcard {
+  height: 26px;
+  background: #000;
+  margin: 0 auto;
+}
+.trace input[type='range'] {
+  width: 100%;
+  accent-color: #000;
+  height: 32px;
+}
+.trace .button {
+  box-shadow: none;
+  background: #000;
+  color: #fff;
+  border-image: none;
+  border: 2px solid #000;
+}
+.trace .button.quiet {
+  background: #fff;
+  color: #000;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(330px, 1fr);
+    padding-top: 74px;
+    padding-bottom: 20px;
+    align-items: start;
+  }
+  .say {
+    max-width: 620px;
+  }
+  .play {
+    justify-self: stretch;
+    max-width: none;
+    text-align: left;
+  }
+  .mended {
+    justify-content: space-between;
+  }
+  .swatches {
+    grid-template-columns: 1fr 1fr;
+  }
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench {
+    grid-template: none / minmax(0, 1fr);
+    gap: 14px;
+  }
+  .panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #work {
+    padding: 66px 12px 24px;
+  }
+  .strip {
+    margin: 0 -12px;
+    padding-inline: 12px;
+    scroll-padding: 12px;
+  }
+}
+@media (max-width: 960px) {
+  #mini {
+    width: 104px;
+    height: 80px;
+    border-width: 3px;
+  }
+}
+@media (max-width: 420px) {
+  .lead {
+    font-size: 1.05rem;
+    margin: 10px 0 18px;
+  }
+  .go .button {
+    flex: 1 1 100%;
+  }
+  .mended p {
+    font-size: 1rem;
+  }
+  .guide .keys .button {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 961px) {
+  .over.sewing {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 400px;
+  }
+  .over.sewing .guide {
+    max-height: none;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .over.sewing .guide .keys {
+    margin-top: auto;
+  }
+}
+@media (max-width: 960px) and (max-height: 560px) and (orientation: landscape) {
+  .over.sewing {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) min(400px, 48vw);
+  }
+  .over.sewing .guide {
+    max-height: 100dvh;
+  }
+  #mini {
+    width: 84px;
+    height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Paper pattern ---------- */
+.paper {
+  display: none;
+}
+@media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    display: block;
+    min-height: 0;
+  }
+  body > *:not(.paper) {
+    display: none !important;
+  }
+  .paper {
+    display: block;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .paper h1 {
+    font-size: 18pt;
+    margin-bottom: 2mm;
+  }
+  .paper h2 {
+    font-size: 12.5pt;
+    margin: 4mm 0 1.5mm;
+  }
+  .paper svg {
+    display: block;
+    max-width: none;
+  }
+  .paper section {
+    break-inside: avoid;
+  }
+  .paper table {
+    border-collapse: collapse;
+  }
+  .paper td {
+    padding: 0.6mm 4mm 0.6mm 0;
+    vertical-align: top;
+  }
+}

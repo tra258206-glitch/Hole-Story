@@ -1,0 +1,12 @@
+{
+  "name": "Hole Story",
+  "short_name": "Hole Story",
+  "description": "Turns holes in clothes into pictures that you can sew.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2d4a7c",
+  "theme_color": "#2d4a7c",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
